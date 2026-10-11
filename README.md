@@ -1,5 +1,9 @@
 # E-Market | Multi-Vendor E-Commerce Web Platform
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js Version](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
+[![React Version](https://img.shields.io/badge/React-18-61dafb.svg)](https://react.dev/)
+
 > **ICT 6112: Advanced Web Programming — Final Examination Project**  
 > **Instructor:** Engr. Tanwi Nkiamboh &bull; **Academic Term:** Summer 2026
 
@@ -132,5 +136,21 @@ Detailed documentation for the ICT 6112 final examination is located in the `doc
 │   └── DEPLOYMENT_GUIDE.md   # Cloud deployment manuals
 ├── Dockerfile                # Production container specification
 ├── docker-compose.yml        # Multi-container local orchestration
+├── CONTRIBUTING.md           # Contribution guidelines & PR process
+├── LICENSE                   # MIT License specification
 └── package.json              # Workspace root scripts
 ```
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature requests are welcome!  
+Please read our [Contributing Guidelines](CONTRIBUTING.md) before submitting a pull request or creating an issue.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for complete details.
+
