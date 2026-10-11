@@ -1,0 +1,14 @@
+{
+  "name": "emarket-workspace",
+  "version": "1.0.0",
+  "description": "Full-Stack Multi-Vendor E-Commerce Marketplace (ICT 6112 Final Examination)",
+  "private": true,
+  "scripts": {
+    "start": "npm run start --prefix server",
+    "dev": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "server": "npm run start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server"
+  }
+}

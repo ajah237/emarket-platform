@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://mongo:27017/emarket
+      - JWT_SECRET=docker-jwt-secret-emarket-2026-key
+      - ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      - CLIENT_URL=http://localhost:5000
+      - CORS_ORIGINS=http://localhost:5000,http://localhost:5173
+      - SERVE_CLIENT=true
+      - AUTO_SEED=true
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6-jammy
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
