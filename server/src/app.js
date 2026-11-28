@@ -40,8 +40,14 @@ function createApp() {
   app.use(
     cors({
       origin(origin, cb) {
-        // Allow same-origin / server-to-server requests (no Origin header) and configured origins.
-        if (!origin || config.corsOrigins.includes(origin)) return cb(null, true);
+        // Allow same-origin / server-to-server requests (no Origin header), configured origins, and Vercel preview/prod domains.
+        if (
+          !origin ||
+          config.corsOrigins.includes(origin) ||
+          (process.env.VERCEL && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin))
+        ) {
+          return cb(null, true);
+        }
         return cb(null, false);
       },
     }),
