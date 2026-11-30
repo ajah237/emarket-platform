@@ -41,7 +41,6 @@ async function connectDb(uri = config.mongoUri) {
         dbPath: config.localDbPath,
         storageEngine: 'wiredTiger',
         dbName: 'emarket',
-        args: process.env.VERCEL ? ['--nojournal'] : [],
       },
       ...(process.env.VERCEL
         ? { binary: { downloadDir: '/tmp/mongodb-binaries' } }
