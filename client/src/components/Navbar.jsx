@@ -12,7 +12,6 @@ export default function Navbar({
   const { user, isAuthenticated, isSeller, isAdmin, logout } = useAuth();
   const { cartCount, wishlistCount } = useCartWishlist();
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
@@ -52,37 +51,49 @@ export default function Navbar({
             </svg>
           </div>
           <input
-            type="text"
+            type="search"
             placeholder="Search products, brands, categories..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search products"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              className="nav-search-clear"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+            >
+              &times;
+            </button>
+          )}
         </form>
 
         <div className="nav-actions">
           <button
-            className={`nav-item-btn ${currentRoute === 'catalog' ? 'active' : ''}`}
+            className={`nav-item-btn nav-catalog-btn ${currentRoute === 'catalog' ? 'active' : ''}`}
             onClick={() => navigate('catalog')}
           >
             Catalog
           </button>
 
           <button
-            className={`nav-item-btn ${currentRoute === 'wishlist' ? 'active' : ''}`}
+            className={`nav-item-btn nav-icon-action ${currentRoute === 'wishlist' ? 'active' : ''}`}
             onClick={() => (isAuthenticated ? navigate('wishlist') : onOpenAuth())}
             title="Wishlist"
+            aria-label="Wishlist"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
             </svg>
-            <span style={{ display: 'none' }}>Wishlist</span>
             {wishlistCount > 0 && <span className="badge-count">{wishlistCount}</span>}
           </button>
 
           <button
-            className={`nav-item-btn ${currentRoute === 'cart' ? 'active' : ''}`}
+            className={`nav-item-btn nav-icon-action ${currentRoute === 'cart' ? 'active' : ''}`}
             onClick={() => (isAuthenticated ? navigate('cart') : onOpenAuth())}
             title="Shopping Cart"
+            aria-label="Shopping Cart"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="8" cy="21" r="1" />
@@ -98,6 +109,7 @@ export default function Navbar({
                 className="user-avatar-btn"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
                 type="button"
+                aria-label="Account menu"
               >
                 <div
                   style={{
@@ -111,12 +123,13 @@ export default function Navbar({
                     justifyContent: 'center',
                     fontSize: '0.75rem',
                     fontWeight: 700,
+                    flexShrink: 0,
                   }}
                 >
                   {user.name.charAt(0).toUpperCase()}
                 </div>
-                <span>{user.name.split(' ')[0]}</span>
-                <span className={`badge ${user.role === 'admin' ? 'badge-danger' : user.role === 'seller' ? 'badge-warning' : 'badge-neutral'}`}>
+                <span className="user-first-name">{user.name.split(' ')[0]}</span>
+                <span className={`user-role-pill badge ${user.role === 'admin' ? 'badge-danger' : user.role === 'seller' ? 'badge-warning' : 'badge-neutral'}`}>
                   {user.role}
                 </span>
               </button>
@@ -203,6 +216,33 @@ export default function Navbar({
           )}
         </div>
       </div>
+
+      {/* Dedicated Mobile Search Row */}
+      <form className="mobile-search-bar" onSubmit={handleSearchSubmit}>
+        <div className="nav-search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </div>
+        <input
+          type="search"
+          placeholder="Search products, brands, categories..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          aria-label="Search products on mobile"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            className="nav-search-clear"
+            onClick={() => setSearchQuery('')}
+            aria-label="Clear search"
+          >
+            &times;
+          </button>
+        )}
+      </form>
     </header>
   );
 }

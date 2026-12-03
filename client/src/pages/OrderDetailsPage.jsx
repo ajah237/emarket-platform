@@ -80,11 +80,11 @@ export default function OrderDetailsPage({ orderId, navigate, onNotify }) {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <span className={`badge ${order.status === 'delivered' ? 'badge-success' : isCancelled ? 'badge-danger' : 'badge-warning'}`} style={{ fontSize: '0.875rem', padding: '0.375rem 0.75rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span className={`badge ${order.status === 'delivered' ? 'badge-success' : isCancelled ? 'badge-danger' : 'badge-warning'}`} style={{ fontSize: '0.8125rem', padding: '0.35rem 0.75rem' }}>
             Status: {order.status}
           </span>
-          <span className={`badge ${order.paymentStatus === 'paid' ? 'badge-success' : 'badge-neutral'}`} style={{ fontSize: '0.875rem', padding: '0.375rem 0.75rem' }}>
+          <span className={`badge ${order.paymentStatus === 'paid' ? 'badge-success' : 'badge-neutral'}`} style={{ fontSize: '0.8125rem', padding: '0.35rem 0.75rem' }}>
             Payment: {order.paymentStatus}
           </span>
         </div>
@@ -113,9 +113,9 @@ export default function OrderDetailsPage({ orderId, navigate, onNotify }) {
         )}
 
         {order.trackingNumber && (
-          <div style={{ background: 'var(--bg-subtle)', padding: '0.75rem 1rem', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem' }}>
+          <div style={{ background: 'var(--bg-subtle)', padding: '0.75rem 1rem', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1rem' }}>
             <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Courier Tracking Number:</span>
-            <strong style={{ fontFamily: 'monospace', fontSize: '1rem', color: 'var(--primary)' }}>
+            <strong style={{ fontFamily: 'monospace', fontSize: '0.9375rem', color: 'var(--primary)' }}>
               {order.trackingNumber}
             </strong>
           </div>
@@ -199,7 +199,7 @@ export default function OrderDetailsPage({ orderId, navigate, onNotify }) {
           <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem' }}>Activity Log</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {order.statusHistory.map((hist, i) => (
-              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8125rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.5rem' }}>
+              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.375rem', fontSize: '0.8125rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.5rem' }}>
                 <div>
                   <span className="badge badge-neutral" style={{ marginRight: '8px' }}>{hist.status}</span>
                   <span>{hist.note}</span>

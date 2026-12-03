@@ -106,7 +106,7 @@ export default function ProfilePage({ onNotify }) {
       <form onSubmit={handleSaveProfile} className="card" style={{ marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.25rem' }}>Personal Information</h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+        <div className="form-grid-2">
           <div className="form-group">
             <label className="form-label">Full Name</label>
             <input
@@ -129,7 +129,7 @@ export default function ProfilePage({ onNotify }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+        <div className="form-grid-2">
           <div className="form-group">
             <label className="form-label">Phone Number</label>
             <input
@@ -198,7 +198,7 @@ export default function ProfilePage({ onNotify }) {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">City</label>
               <input
@@ -219,7 +219,7 @@ export default function ProfilePage({ onNotify }) {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div className="form-grid-2">
             <div className="form-group">
               <label className="form-label">Postal / ZIP Code</label>
               <input
@@ -261,7 +261,7 @@ export default function ProfilePage({ onNotify }) {
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+        <div className="form-grid-2">
           <div className="form-group">
             <label className="form-label">New Password</label>
             <input

@@ -4,6 +4,7 @@ import { CartWishlistProvider } from './context/CartWishlistContext';
 
 import DemoLoginBar from './components/DemoLoginBar';
 import Navbar from './components/Navbar';
+import MobileBottomNav from './components/MobileBottomNav';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
 
@@ -232,6 +233,13 @@ function AppContent() {
 
       {/* Site Footer */}
       <Footer navigate={navigate} />
+
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav
+        currentRoute={route}
+        navigate={navigate}
+        onOpenAuth={() => setAuthModalOpen(true)}
+      />
 
       {/* Sign In & Sign Up Modal */}
       <AuthModal

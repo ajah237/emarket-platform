@@ -40,12 +40,51 @@ export default function OrdersHistoryPage({ navigate, onNotify }) {
 
   return (
     <div>
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '0.5rem' }}>Order History</h1>
+      <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Order History</h1>
       <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
         View and track all your purchases across the marketplace.
       </p>
 
-      <div className="table-responsive">
+      {/* Mobile Order Cards (< 768px) */}
+      <div className="mobile-only-list">
+        {orders.map((o) => (
+          <div key={o._id} className="mobile-item-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', gap: '0.5rem' }}>
+              <span style={{ fontFamily: 'monospace', fontWeight: 800, fontSize: '0.9375rem' }}>
+                #{o._id.slice(-8).toUpperCase()}
+              </span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
+                {new Date(o.createdAt).toLocaleDateString()}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+              <span className={`badge ${o.status === 'delivered' ? 'badge-success' : o.status === 'cancelled' ? 'badge-danger' : 'badge-warning'}`}>
+                {o.status}
+              </span>
+              <span className={`badge ${o.paymentStatus === 'paid' ? 'badge-success' : 'badge-neutral'}`}>
+                Payment: {o.paymentStatus}
+              </span>
+              <span className="badge badge-neutral">
+                {o.items?.length || 0} item{(o.items?.length || 0) === 1 ? '' : 's'}
+              </span>
+            </div>
+
+            <div className="mobile-item-card-bottom">
+              <div className="mobile-item-total">{formatCurrency(o.total)}</div>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => navigate('order-details', { orderId: o._id })}
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop Orders Table (>= 768px) */}
+      <div className="table-responsive desktop-only-table">
         <table className="data-table">
           <thead>
             <tr>

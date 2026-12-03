@@ -61,14 +61,14 @@ export default function WishlistPage({ navigate, onSelectProduct, onNotify }) {
                   {formatCurrency(item.price)}
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.5rem', marginTop: 'auto', paddingTop: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.375rem', marginTop: 'auto', paddingTop: '0.625rem' }}>
                   <button
                     className="btn btn-primary btn-sm"
-                    style={{ flex: 1 }}
+                    style={{ flex: 1, minWidth: 0, padding: '0.4rem 0.5rem', fontSize: '0.75rem' }}
                     disabled={outOfStock}
                     onClick={() => handleMoveToCart(item)}
                   >
-                    {outOfStock ? 'Out of Stock' : 'Move to Cart'}
+                    {outOfStock ? 'Sold Out' : 'Add to Cart'}
                   </button>
                   <button
                     className="btn-icon"

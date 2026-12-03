@@ -23,6 +23,22 @@ export default function CatalogPage({
   const [minRating, setMinRating] = useState('');
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sort, setSort] = useState('newest');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  const activeFilterCount =
+    (categoryFilter ? 1 : 0) +
+    (minPrice ? 1 : 0) +
+    (maxPrice ? 1 : 0) +
+    (minRating ? 1 : 0) +
+    (inStockOnly ? 1 : 0);
+
+  useEffect(() => {
+    if (!mobileFiltersOpen) return;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileFiltersOpen]);
 
   // Load category counts
   useEffect(() => {
@@ -78,7 +94,7 @@ export default function CatalogPage({
 
   return (
     <div>
-      <div className="catalog-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="catalog-header">
         <div>
           <h1 className="catalog-title">
             {categoryFilter ? `${categoryFilter}` : searchQuery ? `Search: "${searchQuery}"` : 'Explore Marketplace'}
@@ -88,34 +104,93 @@ export default function CatalogPage({
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-muted)' }}>Sort By:</label>
-          <select
-            className="form-select"
-            style={{ width: 'auto', minWidth: '160px' }}
-            value={sort}
-            onChange={(e) => { setSort(e.target.value); setPage(1); }}
+        <div className="catalog-toolbar">
+          <button
+            type="button"
+            className={`btn btn-secondary btn-sm mobile-filter-trigger ${activeFilterCount > 0 ? 'has-filters' : ''}`}
+            onClick={() => setMobileFiltersOpen(true)}
           >
-            <option value="newest">Newest Arrivals</option>
-            <option value="popular">Most Popular</option>
-            <option value="rating">Highest Rated</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-          </select>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            <span>Filters</span>
+            {activeFilterCount > 0 && <span className="filter-count-pill">{activeFilterCount}</span>}
+          </button>
+
+          <div className="catalog-sort-wrap">
+            <label className="catalog-sort-label">Sort:</label>
+            <select
+              className="form-select catalog-sort-select"
+              value={sort}
+              onChange={(e) => { setSort(e.target.value); setPage(1); }}
+              aria-label="Sort products"
+            >
+              <option value="newest">Newest Arrivals</option>
+              <option value="popular">Most Popular</option>
+              <option value="rating">Highest Rated</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <div className="catalog-layout">
-        {/* Filters Sidebar */}
-        <aside className="filters-sidebar">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <span style={{ fontWeight: 700, fontSize: '0.9375rem' }}>Filters</span>
+      {/* Mobile Horizontal Category Quick-Filter Pills */}
+      {categories.length > 0 && (
+        <div className="mobile-category-pills" role="tablist" aria-label="Quick category filter">
+          <button
+            type="button"
+            className={`mobile-cat-pill ${!categoryFilter ? 'active' : ''}`}
+            onClick={() => { setCategoryFilter(''); setPage(1); }}
+          >
+            All ({categories.reduce((s, c) => s + c.count, 0)})
+          </button>
+          {categories.map((cat) => (
             <button
-              onClick={handleResetFilters}
-              style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer' }}
+              key={cat.name}
+              type="button"
+              className={`mobile-cat-pill ${categoryFilter === cat.name ? 'active' : ''}`}
+              onClick={() => { setCategoryFilter(cat.name); setPage(1); }}
             >
-              Reset All
+              {cat.name} ({cat.count})
             </button>
+          ))}
+        </div>
+      )}
+
+      {mobileFiltersOpen && (
+        <div
+          className="mobile-filters-backdrop"
+          onClick={() => setMobileFiltersOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <div className="catalog-layout">
+        {/* Filters Sidebar (sticky sidebar on desktop, slide-up drawer on mobile) */}
+        <aside className={`filters-sidebar ${mobileFiltersOpen ? 'open' : ''}`}>
+          <div className="filters-header-row">
+            <span style={{ fontWeight: 700, fontSize: '0.9375rem' }}>Filters</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: '0.8125rem', fontWeight: 600, cursor: 'pointer' }}
+              >
+                Reset All
+              </button>
+              <button
+                type="button"
+                className="btn-icon mobile-filters-close"
+                onClick={() => setMobileFiltersOpen(false)}
+                aria-label="Close filters"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           {/* Categories */}
@@ -199,6 +274,17 @@ export default function CatalogPage({
               />
               <span>In Stock Only</span>
             </label>
+          </div>
+
+          <div className="mobile-filters-apply">
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              onClick={() => setMobileFiltersOpen(false)}
+            >
+              Show {total} Product{total === 1 ? '' : 's'}
+            </button>
           </div>
         </aside>
 

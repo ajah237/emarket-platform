@@ -28,21 +28,91 @@ export default function CartPage({ navigate, onSelectProduct }) {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+      <div className="page-header-row">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Shopping Cart</h1>
+          <h1 className="page-title">Shopping Cart</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
             {cart.items.length} item{cart.items.length === 1 ? '' : 's'} in your bag
           </p>
         </div>
         <button className="btn btn-outline-danger btn-sm" onClick={clearCart}>
-          Clear Entire Cart
+          Clear Cart
         </button>
       </div>
 
       <div className="cart-layout">
-        {/* Cart Items List */}
-        <div className="table-responsive">
+        {/* Mobile Cart Item Cards (< 768px) */}
+        <div className="mobile-only-list">
+          {cart.items.map((item) => {
+            const prod = item.product;
+            const img = (prod.images && prod.images[0]) || fallbackImage;
+            const isOutOfStock = prod.stock < item.quantity;
+
+            return (
+              <div key={prod._id} className="mobile-item-card">
+                <div className="mobile-item-card-top">
+                  <img
+                    src={img}
+                    alt={prod.name}
+                    className="mobile-item-thumb"
+                    onClick={() => onSelectProduct(prod._id)}
+                    onError={(e) => { e.target.src = fallbackImage; }}
+                  />
+                  <div className="mobile-item-meta">
+                    <div className="mobile-item-title" onClick={() => onSelectProduct(prod._id)}>
+                      {prod.name}
+                    </div>
+                    <div className="mobile-item-sub">{prod.category} &bull; {formatCurrency(prod.price)} each</div>
+                    {isOutOfStock && (
+                      <span className="badge badge-danger" style={{ marginTop: '4px' }}>
+                        Only {prod.stock} in stock!
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    className="btn-icon"
+                    onClick={() => removeFromCart(prod._id)}
+                    title="Remove item"
+                    aria-label="Remove item"
+                    style={{ color: 'var(--danger)', flexShrink: 0 }}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div className="mobile-item-card-bottom">
+                  <div className="qty-stepper">
+                    <button
+                      type="button"
+                      className="qty-btn"
+                      onClick={() => updateCartItem(prod._id, item.quantity - 1)}
+                      aria-label="Decrease quantity"
+                    >
+                      &minus;
+                    </button>
+                    <span className="qty-value">{item.quantity}</span>
+                    <button
+                      type="button"
+                      className="qty-btn"
+                      disabled={item.quantity >= prod.stock}
+                      onClick={() => updateCartItem(prod._id, item.quantity + 1)}
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <div className="mobile-item-total">{formatCurrency(item.lineTotal)}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Cart Items Table (>= 768px) */}
+        <div className="table-responsive desktop-only-table">
           <table className="data-table">
             <thead>
               <tr>

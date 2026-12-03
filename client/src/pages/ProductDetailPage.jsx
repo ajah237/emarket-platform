@@ -207,16 +207,16 @@ export default function ProductDetailPage({
           <span className="product-category" style={{ fontSize: '0.875rem' }}>
             {product.category} {product.brand && `• ${product.brand}`}
           </span>
-          <h1 style={{ fontSize: '1.875rem', fontWeight: 800, lineHeight: 1.25, margin: '0.5rem 0 0.75rem' }}>
+          <h1 className="detail-title">
             {product.name}
           </h1>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
             <RatingStars rating={product.rating} count={product.numReviews} />
             <span style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>• {product.sold} sold</span>
           </div>
 
-          <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--secondary)', marginBottom: '1.25rem' }}>
+          <div className="detail-price">
             {formatCurrency(product.price)}
           </div>
 

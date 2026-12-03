@@ -131,7 +131,7 @@ export default function DemoPaymentPage({ orderId, navigate, onNotify }) {
               onChange={(e) => setCardNumber(e.target.value)}
               placeholder="4242 4242 4242 4242"
             />
-            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"

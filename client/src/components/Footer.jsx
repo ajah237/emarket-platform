@@ -62,7 +62,7 @@ export default function Footer({ navigate }) {
 
       <div className="footer-bottom">
         <div>&copy; 2026 E-Market Multi-Vendor Web Platform. All rights reserved.</div>
-        <div style={{ display: 'flex', gap: '16px' }}>
+        <div style={{ display: 'flex', gap: '8px 12px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <span>REST API</span>
           <span>&bull;</span>
           <span>MongoDB</span>
