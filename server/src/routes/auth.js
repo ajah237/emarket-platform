@@ -14,7 +14,7 @@ const router = express.Router();
 // Slows down credential stuffing / brute force on auth endpoints.
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: config.isTest ? 1000 : 20,
+  limit: config.isTest ? 1000 : 50,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   message: { message: 'Too many attempts, please try again later' },

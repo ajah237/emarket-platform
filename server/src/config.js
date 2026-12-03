@@ -27,7 +27,7 @@ const config = {
   isProd,
   isTest: env === 'test',
   port: Number(process.env.PORT) || 5000,
-  mongoUri: process.env.MONGO_URI || '',
+  mongoUri: process.env.MONGO_URI || process.env.MONGODB_URI || '',
   // Where the embedded dev database keeps its files when MONGO_URI is not set.
   localDbPath:
     process.env.LOCAL_DB_PATH ||

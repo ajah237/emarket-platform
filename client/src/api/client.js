@@ -43,7 +43,14 @@ async function request(endpoint, options = {}) {
   }
 
   if (!res.ok) {
-    const errorMsg = data?.message || (data?.errors ? data.errors.map(e => e.message).join(', ') : `Request failed with status ${res.status}`);
+    const detailMessages =
+      Array.isArray(data?.details) && data.details.length > 0
+        ? data.details.map((d) => d.message || d.path).filter(Boolean).join('. ')
+        : '';
+    const errorMsg =
+      detailMessages ||
+      data?.message ||
+      (data?.errors ? data.errors.map((e) => e.message).join(', ') : `Request failed with status ${res.status}`);
     const error = new Error(errorMsg);
     error.status = res.status;
     error.data = data;

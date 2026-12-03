@@ -1,6 +1,7 @@
 node_modules/
 coverage/
 .env
+.vercel/
 server/.data/
 *.log
 .DS_Store

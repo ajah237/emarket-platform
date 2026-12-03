@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Modal from '../components/Modal';
 import { useAuth } from '../context/AuthContext';
 
@@ -17,25 +17,33 @@ export default function AuthModal({ isOpen, onClose, onNotify }) {
   const [storeDescription, setStoreDescription] = useState('');
   const [phone, setPhone] = useState('');
 
+  useEffect(() => {
+    if (isOpen) {
+      setError('');
+      setPassword('');
+    }
+  }, [isOpen]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSubmitting(true);
 
     try {
+      const normalizedEmail = email.trim().toLowerCase();
       if (mode === 'login') {
-        await login(email, password);
+        await login(normalizedEmail, password);
         if (onNotify) onNotify('Welcome back!', 'success');
         onClose();
       } else {
         await register({
-          name,
-          email,
+          name: name.trim(),
+          email: normalizedEmail,
           password,
           role,
-          storeName: role === 'seller' ? storeName : undefined,
-          storeDescription: role === 'seller' ? storeDescription : undefined,
-          phone: phone || undefined,
+          storeName: role === 'seller' ? storeName.trim() : undefined,
+          storeDescription: role === 'seller' ? storeDescription.trim() : undefined,
+          phone: phone.trim() || undefined,
         });
         if (onNotify) onNotify('Account registered successfully!', 'success');
         onClose();
@@ -176,10 +184,10 @@ export default function AuthModal({ isOpen, onClose, onNotify }) {
             className="form-input"
             type="password"
             required
-            minLength={8}
+            minLength={mode === 'register' ? 8 : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Min 8 characters (letters + numbers)"
+            placeholder={mode === 'register' ? 'Min 8 characters (letters + numbers)' : 'Enter your password'}
           />
           {mode === 'register' && (
             <p className="form-help">Must be at least 8 characters and contain at least one letter and one number.</p>
