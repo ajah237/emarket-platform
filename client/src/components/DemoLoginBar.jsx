@@ -17,7 +17,7 @@ export default function DemoLoginBar({ onNotify }) {
     <div className="demo-bar">
       <div className="demo-bar-left">
         <span className="demo-bar-badge">ICT 6112 Final Exam Demo</span>
-        <span>Quick Role Switcher:</span>
+        <span className="demo-bar-label">Quick Role Switcher:</span>
       </div>
 
       <div className="demo-bar-buttons">

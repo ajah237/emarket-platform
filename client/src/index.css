@@ -1496,7 +1496,7 @@ button, a {
     z-index: 210;
     border-radius: 20px 20px 0 0;
     border-bottom: none;
-    padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    padding: 1.25rem 1.25rem 0;
     box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25);
     animation: slideUpSheet 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -1510,9 +1510,10 @@ button, a {
     position: sticky;
     bottom: 0;
     background: var(--bg-card);
-    padding-top: 0.875rem;
+    padding: 0.875rem 0 calc(1.25rem + env(safe-area-inset-bottom));
     margin-top: 1rem;
     border-top: 1px solid var(--border);
+    z-index: 5;
   }
 }
 
@@ -1718,8 +1719,12 @@ button, a {
   }
 
   .demo-bar-left {
-    justify-content: space-between;
+    justify-content: flex-start;
     font-size: 0.75rem;
+  }
+
+  .demo-bar-label {
+    display: none;
   }
 
   .demo-bar-buttons {
